@@ -1,10 +1,11 @@
 from flask import Flask, request, redirect
+import os
 import sqlite3
 
 app = Flask(__name__)
 
 def get_db():
-    return sqlite3.connect("employees.db")
+    return sqlite3.connect("/tmp/employees.db")
 
 @app.route("/")
 def home():
