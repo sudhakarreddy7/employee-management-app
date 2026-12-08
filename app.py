@@ -19,7 +19,7 @@ def home():
     )
 
     return f"""
-    <h1>Employee Management</h1>
+    <h1>Employee Management - CI/CD Test</h1>
     <form action='/add' method='post'>
       <input name='name' placeholder='Employee Name' required>
       <input name='role' placeholder='Employee Role' required>
