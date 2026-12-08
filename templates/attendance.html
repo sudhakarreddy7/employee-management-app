@@ -1,0 +1,76 @@
+
+{% extends "index.html" %}
+{% block content %}
+<section class="page-header">
+    <h1>Attendance Management</h1>
+    <p>Check in, check out and manage attendance.</p>
+</section>
+
+{% if current_user.role == 'employee' %}
+<div class="panel">
+    <h2>My Attendance</h2>
+    <p>Today's status: {{ today_record.status if today_record else 'Not marked' }}</p>
+    <form method="POST" action="{{ url_for('check_in') }}">
+        <button type="submit">Check In</button>
+    </form>
+    <form method="POST" action="{{ url_for('check_out') }}">
+        <button type="submit">Check Out</button>
+    </form>
+</div>
+{% endif %}
+
+{% if current_user.role == 'admin' %}
+<div class="panel">
+    <h2>Mark Employee Attendance</h2>
+    <form method="POST" action="{{ url_for('mark_attendance') }}">
+        <select name="employee_id" required>
+            <option value="">Select Employee</option>
+            {% for employee in employees %}
+            <option value="{{ employee.id }}">{{ employee.name }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="date" name="attendance_date" required>
+
+        <select name="status" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Leave">Leave</option>
+        </select>
+
+        <button type="submit">Save Attendance</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <h2>Attendance Records</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.employee_name }}</td>
+                    <td>{{ record.attendance_date }}</td>
+                    <td>{{ record.check_in or '-' }}</td>
+                    <td>{{ record.check_out or '-' }}</td>
+                    <td>{{ record.status }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No attendance records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+

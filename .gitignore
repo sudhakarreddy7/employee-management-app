@@ -1,0 +1,32 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded employee pictures
+static/uploads/*
+
+# Keep the uploads directory
+!static/uploads/.gitkeep
+
+# Editor files
+.vscode/
+.idea/
+
+# Backup files
+*.save
+*.bak
+

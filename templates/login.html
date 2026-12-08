@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Eidiko Systems Integrators</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <h1>EIDIKO</h1>
+            <h2>Systems Integrators</h2>
+
+            <p>Employee Management Portal</p>
+
+            {% if error %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <label>Username</label>
+                <input type="text" name="username"
+                       placeholder="Enter username" required>
+
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Enter password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="login-footer">
+                © Eidiko Systems Integrators
+            </p>
+
+        </div>
+    </div>
+
+</body>
+</html>

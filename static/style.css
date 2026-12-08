@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -9,6 +10,8 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Sidebar */
+
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -18,6 +21,7 @@ body {
     padding: 28px 20px;
     display: flex;
     flex-direction: column;
+    z-index: 10;
 }
 
 .brand {
@@ -27,6 +31,7 @@ body {
     font-size: 22px;
     font-weight: bold;
     margin-bottom: 55px;
+    letter-spacing: 2px;
 }
 
 .brand-icon {
@@ -36,10 +41,6 @@ body {
     border-radius: 11px;
     display: grid;
     place-items: center;
-}
-
-.brand-light {
-    color: #8daeff;
 }
 
 .menu-label {
@@ -54,12 +55,12 @@ body {
     text-decoration: none;
     padding: 14px;
     border-radius: 9px;
+    margin-bottom: 5px;
+    display: block;
+    transition: background .2s;
 }
 
-.menu-item span {
-    margin-right: 12px;
-}
-
+.menu-item:hover,
 .menu-item.active {
     background: #2b4772;
     color: white;
@@ -74,7 +75,8 @@ body {
     gap: 12px;
 }
 
-.avatar, .employee-avatar {
+.avatar,
+.employee-avatar {
     display: grid;
     place-items: center;
     background: #dce8ff;
@@ -83,6 +85,7 @@ body {
     width: 38px;
     height: 38px;
     font-weight: bold;
+    flex-shrink: 0;
 }
 
 .sidebar-footer small {
@@ -91,9 +94,16 @@ body {
     margin-top: 5px;
 }
 
+.logout-link {
+    margin-top: 15px;
+}
+
+/* Main layout */
+
 .main {
     margin-left: 245px;
     padding: 35px 42px;
+    min-height: 100vh;
 }
 
 .topbar {
@@ -114,7 +124,9 @@ h1 {
     font-size: 29px;
 }
 
-.subtitle, .panel-heading p {
+.subtitle,
+.panel-heading p,
+.page-header p {
     color: #8491a5;
     margin: 0;
     font-size: 14px;
@@ -129,14 +141,32 @@ h1 {
     font-weight: bold;
 }
 
-.stats {
+/* Page content */
+
+.page-content {
+    width: 100%;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 25px;
+}
+
+/* Dashboard statistics */
+
+.stats,
+.stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
     gap: 20px;
     margin-bottom: 25px;
 }
 
-.stat-card, .panel {
+.stat-card,
+.panel {
     background: white;
     border: 1px solid #e9eef5;
     border-radius: 13px;
@@ -145,37 +175,16 @@ h1 {
 
 .stat-card {
     padding: 22px;
-    display: flex;
-    align-items: center;
-    gap: 17px;
-}
-
-.stat-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    font-size: 23px;
-}
-
-.blue {
-    color: #376be0;
-    background: #eaf0ff;
-}
-
-.green {
-    color: #15945b;
-    background: #e6f7ee;
 }
 
 .stat-card p {
     color: #7d8ba0;
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-size: 13px;
 }
 
-.stat-card h2 {
+.stat-card h2,
+.stat-card h3 {
     margin: 0 0 5px;
     font-size: 23px;
 }
@@ -184,16 +193,17 @@ h1 {
     color: #9aa5b5;
 }
 
-.content-grid {
-    display: grid;
-    grid-template-columns: minmax(250px, .8fr) minmax(400px, 1.8fr);
-    gap: 20px;
-    align-items: start;
-}
+/* Panels */
 
 .panel {
     padding: 23px;
+    margin-bottom: 22px;
     min-width: 0;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 19px;
 }
 
 .panel-heading {
@@ -217,6 +227,8 @@ h1 {
     font-size: 20px;
 }
 
+/* Forms */
+
 form label {
     display: block;
     margin: 18px 0 8px;
@@ -224,7 +236,10 @@ form label {
     font-weight: bold;
 }
 
-form input, .search-box input {
+form input,
+form select,
+form textarea,
+.search-box input {
     width: 100%;
     border: 1px solid #dfe6ef;
     background: #fbfcfe;
@@ -232,51 +247,113 @@ form input, .search-box input {
     padding: 13px;
     outline: none;
     font-size: 14px;
+    margin-bottom: 12px;
+    color: #17243a;
 }
 
-form input:focus, .search-box input:focus {
+form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus,
+.search-box input:focus {
     border-color: #477cf5;
 }
 
-form button {
-    margin-top: 23px;
-    width: 100%;
+form button,
+button {
     border: 0;
     border-radius: 8px;
     background: #386ee8;
     color: white;
-    padding: 14px;
+    padding: 13px 18px;
     font-weight: bold;
     cursor: pointer;
     font-size: 14px;
 }
 
-form button:hover {
+form button {
+    margin-top: 10px;
+}
+
+form button:hover,
+button:hover {
     background: #2859c8;
 }
 
-.count {
-    background: #edf2ff;
-    color: #416bd0;
-    border-radius: 20px;
-    padding: 7px 10px;
-    font-size: 11px;
-    white-space: nowrap;
-}
+/* Quick links */
 
-.search-box {
+.quick-links {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 18px;
-    color: #8c99aa;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.search-box input {
-    background: #fff;
+.quick-links a {
+    background: #edf2ff;
+    color: #315ec4;
+    text-decoration: none;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
 }
 
+.quick-links a:hover {
+    background: #dce7ff;
+}
+
+/* Employee directory */
+
+.employee-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.employee-card {
+    background: #fbfcfe;
+    border: 1px solid #e9eef5;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.profile-picture,
+.profile-placeholder {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 12px;
+}
+
+.profile-placeholder {
+    display: grid;
+    place-items: center;
+    background: #dce8ff;
+    font-size: 32px;
+}
+
+.employee-card h3 {
+    margin: 8px 0;
+}
+
+.employee-card p {
+    color: #8491a5;
+    font-size: 13px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tables */
+
+.table-wrapper,
 .table-wrap {
+    width: 100%;
     overflow-x: auto;
 }
 
@@ -294,7 +371,8 @@ th {
     background: #f8fafd;
 }
 
-th, td {
+th,
+td {
     padding: 15px 12px;
     border-bottom: 1px solid #edf0f5;
     white-space: nowrap;
@@ -320,11 +398,99 @@ th, td {
     font-size: 11px;
 }
 
+.count {
+    background: #edf2ff;
+    color: #416bd0;
+    border-radius: 20px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
 .empty {
     text-align: center;
     color: #8793a5;
     padding: 30px;
 }
+
+/* Search */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #8c99aa;
+}
+
+.search-box input {
+    background: white;
+}
+
+/* Login page */
+
+.login-container {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #14233b;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .2);
+}
+
+.login-card h1 {
+    color: #315ec4;
+    text-align: center;
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+.login-card h2 {
+    text-align: center;
+    margin: 5px 0 15px;
+    font-size: 17px;
+}
+
+.login-card > p {
+    text-align: center;
+    color: #8491a5;
+}
+
+.login-card button {
+    width: 100%;
+}
+
+.login-footer {
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.error-message {
+    background: #ffe8e8;
+    color: #bd3030;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+/* Alerts */
+
+.alert {
+    padding: 13px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #eaf0ff;
+    color: #315ec4;
+}
+
+/* Footer */
 
 footer {
     text-align: center;
@@ -333,9 +499,16 @@ footer {
     margin-top: 30px;
 }
 
+/* Responsive layout */
+
 @media (max-width: 1000px) {
-    .content-grid {
-        grid-template-columns: 1fr;
+    .main {
+        padding: 25px;
+    }
+
+    .stats,
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(150px, 1fr));
     }
 }
 
@@ -350,7 +523,16 @@ footer {
         margin-bottom: 15px;
     }
 
-    .menu-label, .menu-item, .sidebar-footer {
+    .menu-label {
+        display: none;
+    }
+
+    .menu-item {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .sidebar-footer {
         display: none;
     }
 
@@ -364,11 +546,16 @@ footer {
         flex-direction: column;
     }
 
-    .stats {
+    .stats,
+    .stats-grid {
         grid-template-columns: 1fr;
     }
 
     .panel {
         padding: 16px;
+    }
+
+    .login-card {
+        padding: 25px;
     }
 }

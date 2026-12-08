@@ -1,0 +1,33 @@
+
+{% extends "index.html" %}
+{% block content %}
+<section class="page-header">
+    <h1>Welcome to Eidiko Employee Portal</h1>
+    <p>Manage your work and employee activities.</p>
+</section>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Employees</h3>
+        <p>{{ total_employees }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Present Today</h3>
+        <p>{{ present_today }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Pending Tasks</h3>
+        <p>{{ pending_tasks }}</p>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Quick Access</h2>
+    <div class="quick-links">
+        <a href="{{ url_for('employees') }}">Employee Directory</a>
+        <a href="{{ url_for('attendance') }}">Attendance</a>
+        <a href="{{ url_for('tasks') }}">My Tasks</a>
+    </div>
+</div>
+{% endblock %}
+

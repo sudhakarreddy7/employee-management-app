@@ -1,0 +1,49 @@
+
+{% extends "index.html" %}
+{% block content %}
+<section class="page-header">
+    <h1>Employee Directory</h1>
+    <p>View and manage employee information.</p>
+</section>
+
+{% if current_user.role == 'admin' %}
+<div class="panel">
+    <h2>Add Employee</h2>
+    <form method="POST" action="{{ url_for('add_employee') }}" enctype="multipart/form-data">
+        <input name="name" placeholder="Full name" required>
+        <input name="email" type="email" placeholder="Email">
+        <input name="department" placeholder="Department">
+        <input name="role" placeholder="Job title" required>
+        <input name="username" placeholder="Login username" required>
+        <input name="password" type="password" placeholder="Temporary password" required>
+        <label>Profile picture</label>
+        <input name="profile_picture" type="file" accept="image/*">
+        <button type="submit">Create Employee</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <h2>Employees</h2>
+    <div class="employee-grid">
+        {% for employee in employees %}
+        <div class="employee-card">
+            {% if employee.profile_picture %}
+                <img class="profile-picture"
+                     src="{{ url_for('uploaded_file', filename=employee.profile_picture) }}"
+                     alt="Profile picture">
+            {% else %}
+                <div class="profile-placeholder">👤</div>
+            {% endif %}
+            <h3>{{ employee.name }}</h3>
+            <p>{{ employee.role }}</p>
+            <p>{{ employee.department or 'Department not specified' }}</p>
+            <p>{{ employee.email or 'Email not specified' }}</p>
+        </div>
+        {% else %}
+        <p>No employees found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
