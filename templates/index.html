@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <span>Employ<span class="brand-light">Hub</span></span>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+        <a class="menu-item active" href="/">
+            <span>▦</span> Dashboard
+        </a>
+        <div class="sidebar-footer">
+            <div class="avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Management Portal</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Dashboard</span>
+                <h1>Employee Management</h1>
+                <p class="subtitle">Manage your team and employee records.</p>
+            </div>
+            <div class="top-tag">● System Online</div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon blue">♙</div>
+                <div>
+                    <p>Total Employees</p>
+                    <h2>{{ employees|length }}</h2>
+                    <small>Registered employees</small>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>System Status</p>
+                    <h2>Active</h2>
+                    <small>Application running</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Add Employee</h2>
+                        <p>Enter the employee details below.</p>
+                    </div>
+                    <span class="heading-icon">＋</span>
+                </div>
+
+                <form action="/add" method="POST">
+                    <label for="name">Employee Name</label>
+                    <input id="name" name="name" placeholder="Enter full name" required>
+
+                    <label for="role">Employee Role</label>
+                    <input id="role" name="role" placeholder="e.g. Software Engineer" required>
+
+                    <button type="submit">＋ Add Employee</button>
+                </form>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Employee Directory</h2>
+                        <p>View all registered employees.</p>
+                    </div>
+                    <span class="count">{{ employees|length }} Records</span>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input id="searchInput" type="text" placeholder="Search employees...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>EMPLOYEE</th>
+                                <th>ROLE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTable">
+                            {% for employee in employees %}
+                            <tr>
+                                <td>#{{ employee[0] }}</td>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar">{{ employee[1][0]|upper }}</div>
+                                        <strong>{{ employee[1] }}</strong>
+                                    </div>
+                                </td>
+                                <td>{{ employee[2] }}</td>
+                                <td><span class="status">Active</span></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="empty">No employees added yet. Add your first employee!</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>© 2026 EmployHub · Employee Management System</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
